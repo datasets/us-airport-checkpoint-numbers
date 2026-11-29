@@ -36,7 +36,7 @@
         "fields": [
           { "name": "date", "type": "date", "description": "Day (YYYY-MM-DD), as dated by TSA. From 2019-01-01, with no missing days." },
           { "name": "weekday", "type": "string", "description": "Day of the week (Mon, Tue, Wed, Thu, Fri, Sat, Sun), derived from the date.", "constraints": { "enum": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] } },
-          { "name": "screened", "type": "integer", "description": "TSA's daily \"Numbers\": national total of people screened at TSA airport security checkpoints that day, as published. Screenings, not unique travellers: a round trip usually counts twice, and connecting passengers who stay in the secure area are not counted again.", "constraints": { "minimum": 0 } }
+          { "name": "screened", "type": "integer", "description": "TSA's daily \"Numbers\": the published national count of people screened at TSA airport security checkpoints that day. Counts screenings, not unique travellers or flight segments. A traveller screened by TSA on both outward and return departures contributes two screenings; a connection involving no additional TSA screening adds none. Exact inclusion rules for crew, staff and individual screening lanes are not specified in the archived sources.", "constraints": { "minimum": 0 } }
         ],
         "primaryKey": ["date"]
       }
