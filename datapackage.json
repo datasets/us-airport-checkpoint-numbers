@@ -1,0 +1,66 @@
+{
+  "name": "us-airport-checkpoint-numbers",
+  "title": "US Airport Security Checkpoint Numbers, Daily, 2019 onward (TSA)",
+  "description": "Daily national number of people screened at Transportation Security Administration (TSA) airport security checkpoints in the United States, as published on TSA's \"TSA checkpoint travel numbers\" pages, from 1 January 2019 to the latest day TSA has published. One row per day, no gaps. Counts screenings, not unique travellers or flight passengers. Source: Transportation Security Administration, US Department of Homeland Security.",
+  "status": "monitored",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: work of the US federal government (17 U.S.C. 105: copyright protection \"is not available for any work of the United States Government\"). TSA publishes no separate licence for this page. Please cite the Transportation Security Administration.",
+      "path": "https://www.usa.gov/government-copyright"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Transportation Security Administration, TSA checkpoint travel numbers (current year)",
+      "path": "https://www.tsa.gov/travel/passenger-volumes"
+    },
+    {
+      "title": "Transportation Security Administration, TSA checkpoint travel numbers, earlier years (/travel/passenger-volumes/<year>, 2019 onward)",
+      "path": "https://www.tsa.gov/travel/passenger-volumes/2019"
+    },
+    {
+      "title": "TSA press release, 24 November 2026: TSA Is Ready for Thanksgiving Passenger Volumes, Urges Travelers to Plan Ahead",
+      "path": "https://www.tsa.gov/news/press/releases/2026/11/24/tsa-ready-for-thanksgiving-passenger-volumes-urges-travelers-plan"
+    }
+  ],
+  "upkeep": { "mode": "living", "refresh": "weekly", "workflow": ".github/workflows/update.yml" },
+  "resources": [
+    {
+      "path": "data/checkpoint-numbers.csv",
+      "name": "checkpoint-numbers",
+      "title": "People screened at TSA airport checkpoints, US, daily",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          { "name": "date", "type": "date", "description": "Day (YYYY-MM-DD), as dated by TSA. From 2019-01-01, with no missing days." },
+          { "name": "weekday", "type": "string", "description": "Day of the week (Mon, Tue, Wed, Thu, Fri, Sat, Sun), derived from the date.", "constraints": { "enum": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] } },
+          { "name": "screened", "type": "integer", "description": "TSA's daily \"Numbers\": national total of people screened at TSA airport security checkpoints that day, as published. Screenings, not unique travellers: a round trip usually counts twice, and connecting passengers who stay in the secure area are not counted again.", "constraints": { "minimum": 0 } }
+        ],
+        "primaryKey": ["date"]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "checkpoint-numbers-chart",
+      "title": "People screened at US airport checkpoints each day (TSA), 2019 onward",
+      "resources": ["checkpoint-numbers"],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "mark": { "type": "line", "strokeWidth": 0.8 },
+        "encoding": {
+          "x": { "field": "date", "type": "temporal", "axis": { "title": null } },
+          "y": { "field": "screened", "type": "quantitative", "axis": { "title": "People screened per day", "format": "~s" } },
+          "tooltip": [
+            { "field": "date", "type": "temporal", "format": "%a %d %b %Y" },
+            { "field": "screened", "type": "quantitative", "format": "," }
+          ]
+        }
+      }
+    }
+  ]
+}

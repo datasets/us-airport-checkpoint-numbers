@@ -1,0 +1,36 @@
+# Fetches TSA's "TSA checkpoint travel numbers" pages and rebuilds data/checkpoint-numbers.csv.
+# TSA updates the page Monday to Friday by 9 a.m. Eastern (weekend days appear on Monday),
+# so this runs on Monday and Thursday afternoons (UTC) and commits only when the data changed.
+name: update
+on:
+  schedule:
+    - cron: "30 16 * * 1,4"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch TSA pages
+        run: node scripts/fetch.mjs
+      - name: Build CSV
+        run: node scripts/build.mjs
+      - name: Commit if the data changed
+        run: |
+          if git diff --quiet -- data/; then
+            echo "TSA data unchanged; nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ archive/
+          git commit -m "Update TSA checkpoint numbers (data to $(tail -1 data/checkpoint-numbers.csv | cut -d, -f1))"
+          git push
