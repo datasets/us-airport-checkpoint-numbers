@@ -1,7 +1,7 @@
 {
   "name": "us-airport-checkpoint-numbers",
-  "title": "US Airport Security Checkpoint Numbers, Daily, 2019 onward (TSA)",
-  "description": "Daily national number of people screened at Transportation Security Administration (TSA) airport security checkpoints in the United States, as published on TSA's \"TSA checkpoint travel numbers\" pages, from 1 January 2019 to the latest day TSA has published. One row per day, no gaps. Counts screenings, not unique travellers or flight passengers. Source: Transportation Security Administration, US Department of Homeland Security.",
+  "title": "US Airport Security Screenings, Daily (TSA)",
+  "description": "US airports screened a record 3.1 million people on the Sunday after Thanksgiving 2025, and about 900 million over the year, 7% more than before the pandemic. The number of people screened at airport security checkpoints each day since 2019, from the Transportation Security Administration.",
   "status": "monitored",
   "licenses": [
     {
@@ -44,20 +44,156 @@
   ],
   "views": [
     {
-      "name": "checkpoint-numbers-chart",
-      "title": "People screened at US airport checkpoints each day (TSA), 2019 onward",
-      "resources": ["checkpoint-numbers"],
+      "name": "screened-by-year",
+      "title": "US airports screened 7% more people in 2025 than before the pandemic",
+      "description": "People screened at TSA airport security checkpoints each full year, in millions. Screenings, not unique travellers.",
+      "resources": [
+        "checkpoint-numbers"
+      ],
       "specType": "vega-lite",
       "spec": {
         "width": "container",
-        "height": 340,
-        "mark": { "type": "line", "strokeWidth": 0.8 },
+        "height": 300,
+        "transform": [
+          {
+            "calculate": "utcyear(datum.date)",
+            "as": "Year"
+          },
+          {
+            "filter": "datum.Year <= 2025"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "screened",
+                "as": "total"
+              }
+            ],
+            "groupby": [
+              "Year"
+            ]
+          },
+          {
+            "calculate": "datum.total / 1e6",
+            "as": "millions"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
         "encoding": {
-          "x": { "field": "date", "type": "temporal", "axis": { "title": null } },
-          "y": { "field": "screened", "type": "quantitative", "axis": { "title": "People screened per day", "format": "~s" } },
+          "x": {
+            "field": "Year",
+            "type": "ordinal",
+            "axis": {
+              "title": null,
+              "labelAngle": 0
+            }
+          },
+          "y": {
+            "field": "millions",
+            "type": "quantitative",
+            "axis": {
+              "title": "People screened, millions"
+            }
+          },
           "tooltip": [
-            { "field": "date", "type": "temporal", "format": "%a %d %b %Y" },
-            { "field": "screened", "type": "quantitative", "format": "," }
+            {
+              "field": "Year",
+              "type": "ordinal"
+            },
+            {
+              "field": "millions",
+              "type": "quantitative",
+              "format": ",.0f",
+              "title": "Millions screened"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "checkpoint-numbers-chart",
+      "title": "Air travel took until 2023 to get back to its 2019 level",
+      "description": "People screened at TSA airport security checkpoints each day, averaged over the last seven days, in millions.",
+      "resources": [
+        "checkpoint-numbers"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "window": [
+              {
+                "op": "mean",
+                "field": "screened",
+                "as": "avg7"
+              }
+            ],
+            "frame": [
+              -6,
+              0
+            ],
+            "sort": [
+              {
+                "field": "date",
+                "order": "ascending"
+              }
+            ]
+          },
+          {
+            "calculate": "datum.avg7 / 1e6",
+            "as": "millions"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "color": "#111827",
+          "strokeWidth": 1.5
+        },
+        "encoding": {
+          "x": {
+            "field": "date",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y",
+              "tickCount": {
+                "interval": "year",
+                "step": 1
+              }
+            }
+          },
+          "y": {
+            "field": "millions",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                0,
+                3
+              ]
+            },
+            "axis": {
+              "title": "People screened per day, millions (7-day average)"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "date",
+              "type": "temporal",
+              "format": "%d %b %Y",
+              "title": "Date"
+            },
+            {
+              "field": "millions",
+              "type": "quantitative",
+              "format": ".2f",
+              "title": "Millions a day (7-day average)"
+            }
           ]
         }
       }
