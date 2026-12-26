@@ -10,7 +10,7 @@ Around Thanksgiving 2026 (26 November) the picture is mixed. The Wednesday befor
 
 ## Data
 
-`data/checkpoint-numbers.csv`: one row per day, from 2019-01-01 to the latest day TSA has published .
+`data/checkpoint-numbers.csv`: one row per day, from 2019-01-01 to the latest day TSA has published.
 
 - `date`: the day (YYYY-MM-DD), as TSA dates it.
 - `weekday`: day of the week (Mon to Sun), worked out from the date for convenience.
