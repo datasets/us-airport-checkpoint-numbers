@@ -1,22 +1,22 @@
-How many people the Transportation Security Administration (TSA) screens at US airport security checkpoints each day, from 1 January 2019 to the latest day TSA has published. One row per day, as published on TSA's "TSA checkpoint travel numbers" pages, with no gaps: 2,888 days from 1 January 2019 to 27 November 2026 in the first edition. Numbers quoted below are for data to 27 November 2026 (fetched 29 November 2026).
+How many people the Transportation Security Administration (TSA) screens at US airport security checkpoints each day, from 1 January 2019 to the latest day TSA has published. One row per day, as published on TSA's "TSA checkpoint travel numbers" pages, with no gaps: every day since 1 January 2019. Numbers quoted below are for data to 23 December 2026.
 
 Updated weekly. A scheduled job is configured to fetch TSA's pages and rebuild the table on Mondays and Thursdays. `archive/sources.json` records the retrieval time of the committed source snapshot; fetches that leave the CSV unchanged are not committed.
 
 ## What stands out
 
-The busiest day in the series (1 January 2019 to 27 November 2026) was Sunday 30 November 2025, the Sunday after Thanksgiving, when TSA screened 3,134,613 people. In every completed year from 2019 through 2025 except 2020 the Sunday after Thanksgiving was the busiest day of that year: 2,882,915 in 2019, 2,458,325 in 2021, 2,639,616 in 2022, 2,908,785 in 2023, 3,088,836 in 2024 and 3,134,613 in 2025. (In 2020 the busiest day was 14 February, before the pandemic.)
+The busiest day in the series (1 January 2019 to 23 December 2026) was Sunday 30 November 2025, the Sunday after Thanksgiving, when TSA screened 3,134,613 people. In every completed year from 2019 through 2025 except 2020 the Sunday after Thanksgiving was the busiest day of that year: 2,882,915 in 2019, 2,458,325 in 2021, 2,639,616 in 2022, 2,908,785 in 2023, 3,088,836 in 2024 and 3,134,613 in 2025. (In 2020 the busiest day was 14 February, before the pandemic.)
 
-Around Thanksgiving 2026 (26 November) the picture is mixed. The Wednesday before, 25 November 2026, TSA screened 2,818,714 people, 2.4% more than the Wednesday before Thanksgiving 2025 (2,753,036) and the most for that day in any year since 2019. TSA reported 1,394,436 screenings for Thanksgiving Day 2026, 10.6% below Thanksgiving Day 2025 (1,559,165). Treat TSA's figure and this comparison as provisional: holiday-week reporting may be delayed, and the figure may be revised. TSA expected "more than 3 million" on Sunday 29 November 2026 (press release, 24 November 2026); that day is not in this edition. Through 27 November 2026, the busiest day of 2026 was Thursday 18 June, with 2,988,204 screenings, 4.7% below the series high on 30 November 2025.
+Around Thanksgiving 2026 (26 November) the picture is mixed. The Wednesday before, 25 November 2026, TSA screened 2,818,714 people, 2.4% more than the Wednesday before Thanksgiving 2025 (2,753,036) and the most for that day in any year since 2019. TSA reported 1,394,436 screenings for Thanksgiving Day 2026, 10.6% below Thanksgiving Day 2025 (1,559,165). On Sunday 29 November it screened 3,043,874, the busiest day of 2026 up to 23 December, but 2.9% below the record set on the same Sunday in 2025.
 
 ## Data
 
-`data/checkpoint-numbers.csv`: one row per day, from 2019-01-01 to the latest day TSA has published (2,888 rows to 2026-11-27 in the first edition).
+`data/checkpoint-numbers.csv`: one row per day, from 2019-01-01 to the latest day TSA has published .
 
 - `date`: the day (YYYY-MM-DD), as TSA dates it.
 - `weekday`: day of the week (Mon to Sun), worked out from the date for convenience.
 - `screened`: TSA's daily "Numbers" for that day, the national total of people screened at TSA security checkpoints, as published on TSA's "TSA checkpoint travel numbers" page for the year.
 
-No days are missing between 1 January 2019 and 27 November 2026. This dataset begins in 2019; `archive/PROVENANCE.md` records that the 2017 and 2018 year-page URLs returned 404 when checked.
+No days are missing since 1 January 2019. This dataset begins in 2019; `archive/PROVENANCE.md` records that the 2017 and 2018 year-page URLs returned 404 when checked.
 
 ## Caveats
 
