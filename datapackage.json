@@ -1,7 +1,7 @@
 {
   "name": "us-airport-checkpoint-numbers",
   "title": "US Airport Security Screenings, Daily (TSA)",
-  "description": "US airports screened a record 3.1 million people on the Sunday after Thanksgiving 2025, and about 900 million over the year, 7% more than before the pandemic. The number of people screened at airport security checkpoints each day since 2019, from the Transportation Security Administration.",
+  "description": "US airports screened 113,000 people on 14 April 2020, and 3.1 million on the Sunday after Thanksgiving 2025. The number of people screened at airport security checkpoints each day since 2019, from the Transportation Security Administration.",
   "status": "monitored",
   "licenses": [
     {

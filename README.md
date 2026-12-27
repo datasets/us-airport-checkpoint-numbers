@@ -1,4 +1,4 @@
-How many people the Transportation Security Administration (TSA) screens at US airport security checkpoints each day, from 1 January 2019 to the latest day TSA has published. One row per day, as published on TSA's "TSA checkpoint travel numbers" pages, with no gaps: every day since 1 January 2019. Numbers quoted below are for data to 23 December 2026.
+US airports screened 113,000 people on 14 April 2020, and 3.1 million on the Sunday after Thanksgiving 2025. How many people the Transportation Security Administration (TSA) screens at US airport security checkpoints each day, from 1 January 2019 to the latest day TSA has published. One row per day, as published on TSA's "TSA checkpoint travel numbers" pages, with no gaps: every day since 1 January 2019. Numbers quoted below are for data to 23 December 2026.
 
 Updated weekly. A scheduled job is configured to fetch TSA's pages and rebuild the table on Mondays and Thursdays. `archive/sources.json` records the retrieval time of the committed source snapshot; fetches that leave the CSV unchanged are not committed.
 
